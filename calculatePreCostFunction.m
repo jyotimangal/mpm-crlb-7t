@@ -1,4 +1,4 @@
-% Description: Function that set up parameters before the cost function-builder function
+% Description: Function that set up parameters before the cost function function
 % Returns: the efficiency, cov, flip angles given tissue parameter that
 % needs to be estimated
 %
@@ -10,7 +10,6 @@ function [efficiency_out, fval_out, flipAngles_out, TEspgr_out, BWpp_out] = ...
 
 load('C:/PhantomValidation/SPGR_signal_handles.mat')
 mapping = brewermap(10,"Set1");
-% sets the function handles for signal g and its derivates w.r.t. T1,T2 and M0
 signal= @(t,s) func_signal(t(4),s(1),t(2),t(1),t(3),s(3),s(2));
 dgdT1 = @(t,s) func_dgdT1(t(4),s(1),t(2),t(1),t(3),s(3),s(2));
 dgdM0 = @(t,s) func_dgdM0(t(4),s(1),t(1),t(3),s(3),s(2));
@@ -50,7 +49,6 @@ if ~isempty(calc_eff_params)
     fval_out = new_cost_function(flipAngles_out);
     efficiency_out = covToEfficiency(fval_out, TRspgr, numspgr);
 else
-    % enter if flip angle optimisation needs to be done
     for jj = 1:length(TRspgr)
         nb = 1;
         for kk = 1:length(BWpp_input)
