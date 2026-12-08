@@ -1,0 +1,16 @@
+# MATLAB editor and autosave files
+*.asv
+*.m~
+*.autosave
+
+# MATLAB generated code and build artifacts
+slprj/
+codegen/
+*.slxc
+*.mex*
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
